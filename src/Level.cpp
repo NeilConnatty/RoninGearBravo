@@ -47,6 +47,16 @@ void Level::initialize(const ldtk::Level& level, const Tilesets& tilesets)
     populateTileLayer(m_tileLayers[MIDGROUND], level.getLayer("Midground"), tilesets);
     populateTileLayer(m_tileLayers[FOREGROUND], level.getLayer("Foreground"), tilesets);
     populateStaticColliders(level.getLayer("StaticColliders"));
+
+    const ldtk::Layer& enemyLayer = level.getLayer("Enemies");
+    const std::vector<ldtk::Entity>& entities = enemyLayer.allEntities();
+    m_enemies.reserve(entities.size());
+    
+    for (const ldtk::Entity& enemyEntity : entities)
+    {
+        Enemy& newEnemy = m_enemies.emplace_back();
+        newEnemy.initialize(enemyEntity, tilesets);
+    }
 }
 
 void Level::populateStaticColliders(const ldtk::Layer& layer)
@@ -63,10 +73,22 @@ void Level::populateStaticColliders(const ldtk::Layer& layer)
     }
 }
 
+void Level::update()
+{
+    for (Enemy& enemy : m_enemies)
+        enemy.update();
+}
+
 void Level::drawLayer(sf::RenderTarget& target, Level::Layer layer) const
 {
     const Level::TileLayer& tileLayer = m_tileLayers[layer];
     target.draw(tileLayer.vertices, sf::RenderStates{tileLayer.texture});
+}
+
+void Level::drawEntities(sf::RenderTarget& target) const
+{
+    for (const Enemy& enemy : m_enemies)
+        enemy.draw(target);
 }
 
 std::optional<sf::FloatRect> Level::checkStaticCollision(sf::FloatRect box) const
