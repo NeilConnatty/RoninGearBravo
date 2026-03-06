@@ -10,7 +10,7 @@ public:
 
     void initialize(const ldtk::EntityRef& playerData, const Tilesets& tilesets);
     void update();
-    void draw(sf::RenderTarget& target);
+    void draw(sf::RenderTarget& target) const;
 
     void handleKeyPressed(const sf::Event::KeyPressed& keyPressed);
     void handleKeyReleased(const sf::Event::KeyReleased& keyReleased);

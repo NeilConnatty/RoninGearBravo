@@ -126,7 +126,7 @@ void Player::update()
     }
 }
 
-void Player::draw(sf::RenderTarget& target)
+void Player::draw(sf::RenderTarget& target) const
 {
     target.draw(sf::Sprite{m_texture, m_textureRects[m_facing]}, m_transform);
 }
