@@ -98,3 +98,11 @@ std::optional<sf::FloatRect> Level::checkStaticCollision(sf::FloatRect box) cons
             return ret;
     return std::nullopt;
 }
+
+std::optional<sf::FloatRect> Level::checkEntityCollision(sf::FloatRect box) const
+{
+    for (const Enemy& enemy : m_enemies)
+        if (auto ret = enemy.getBoundingBox().findIntersection(box))
+            return ret;
+    return std::nullopt;
+}

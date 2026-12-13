@@ -43,3 +43,8 @@ void Enemy::draw(sf::RenderTarget& target) const
 {
     target.draw(sf::Sprite{m_texture, m_textureRects[m_facing]}, m_transform);
 }
+
+sf::FloatRect Enemy::getBoundingBox() const
+{
+    return m_transform.transformRect(m_collider);
+}

@@ -29,6 +29,7 @@ public:
     void drawEntities(sf::RenderTarget& target) const;
 
     std::optional<sf::FloatRect> checkStaticCollision(sf::FloatRect box) const;
+    std::optional<sf::FloatRect> checkEntityCollision(sf::FloatRect box) const;
 
 private:
     struct TileLayer

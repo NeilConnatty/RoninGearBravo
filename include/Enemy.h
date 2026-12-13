@@ -14,6 +14,7 @@ public:
     void initialize(const ldtk::Entity& enemyData, const Tilesets& tilesets);
     void update();
     void draw(sf::RenderTarget& target) const;
+    sf::FloatRect getBoundingBox() const;
     
 private:
     sf::Transform m_transform;
