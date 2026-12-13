@@ -33,9 +33,12 @@ target_link_libraries(action-game PRIVATE LDtkLoader::LDtkLoader SFML::Graphics)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT action-game)
 
-# Include doctest_discover_tests(<target>) function
-include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
-add_executable(action-game-tests src/test/test.cpp)
+include(CTest)
+
+add_executable(action-game-tests src/test/test.cpp src/utils/math-utils.cpp)
 target_compile_features(action-game-tests PRIVATE cxx_std_17)
 set_target_properties(action-game-tests PROPERTIES CXX_EXTENSIONS ON)
-target_link_libraries(action-game-tests PRIVATE doctest::doctest)
+target_link_libraries(action-game-tests PUBLIC doctest::doctest)
+
+include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
+doctest_discover_tests(action-game-tests)
