@@ -18,6 +18,7 @@ void Game::initialize(const ldtk::Project& project)
 void Game::update()
 {
     player.update();
+    level.update();
 }
 
 void Game::draw(sf::RenderTarget& target)
@@ -27,6 +28,7 @@ void Game::draw(sf::RenderTarget& target)
     level.drawLayer(target, Level::BACKGROUND);
     level.drawLayer(target, Level::MIDGROUND);
     player.draw(target);
+    level.drawEntities(target);
     level.drawLayer(target, Level::FOREGROUND);
     // map.drawLayer(target, Map::LIGHTING); not implemented in ldtk yet
 }

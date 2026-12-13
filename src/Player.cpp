@@ -101,9 +101,11 @@ void Player::update()
     direction = direction.normalized();
     sf::Vector2f velocity = direction * m_speed;
    
+    //-----------------------------------------------------
     // resolve collisions in y axis
     m_transform.translate({0.f, velocity.y});
     sf::FloatRect nextCollider = m_transform.transformRect(m_collider);
+    
     if (auto ret = m_level.checkStaticCollision(nextCollider))
     {
         sf::FloatRect intersect = *ret;
@@ -113,10 +115,30 @@ void Player::update()
             m_transform.translate({0.f, intersect.size.y});
     }
 
+    if (auto ret = m_level.checkEntityCollision(nextCollider))
+    {
+        sf::FloatRect intersect = *ret;
+        if (nextCollider.position.y < intersect.position.y)
+            m_transform.translate({0.f, -intersect.size.y});
+        else
+            m_transform.translate({0.f, intersect.size.y});
+    }
+
+    //-----------------------------------------------------
     // resolve collisions in x axis
     m_transform.translate({velocity.x, 0.f});
     nextCollider = m_transform.transformRect(m_collider);
+
     if (auto ret = m_level.checkStaticCollision(nextCollider))
+    {
+        sf::FloatRect intersect = *ret;
+        if (nextCollider.position.x < intersect.position.x)
+            m_transform.translate({-intersect.size.x, 0.f});
+        else
+            m_transform.translate({intersect.size.x, 0.f});
+    }
+
+    if (auto ret = m_level.checkEntityCollision(nextCollider))
     {
         sf::FloatRect intersect = *ret;
         if (nextCollider.position.x < intersect.position.x)
@@ -126,7 +148,7 @@ void Player::update()
     }
 }
 
-void Player::draw(sf::RenderTarget& target)
+void Player::draw(sf::RenderTarget& target) const
 {
     target.draw(sf::Sprite{m_texture, m_textureRects[m_facing]}, m_transform);
 }

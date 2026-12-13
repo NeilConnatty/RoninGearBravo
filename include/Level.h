@@ -1,3 +1,5 @@
+#include "Enemy.h"
+
 #include <SFML/Graphics.hpp>
 
 namespace ldtk
@@ -13,6 +15,7 @@ public:
     Level() = default;
 
     void initialize(const ldtk::Level& level, const Tilesets& tilesets);
+    void update();
 
     enum Layer
     {
@@ -23,8 +26,10 @@ public:
         NUM_LAYERS = 4
     };
     void drawLayer(sf::RenderTarget& target, Layer layer) const;
+    void drawEntities(sf::RenderTarget& target) const;
 
     std::optional<sf::FloatRect> checkStaticCollision(sf::FloatRect box) const;
+    std::optional<sf::FloatRect> checkEntityCollision(sf::FloatRect box) const;
 
 private:
     struct TileLayer
@@ -38,4 +43,6 @@ private:
 
     std::vector<sf::FloatRect> m_staticColliders;
     void populateStaticColliders(const ldtk::Layer& colliderLayer);
+
+    std::vector<Enemy> m_enemies;
 };
