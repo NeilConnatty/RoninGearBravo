@@ -10,6 +10,12 @@ constexpr sf::Vector2u windowResolution{sf::Vector2u{320u, 240u} * 3u};
 
 int main()
 {
+    doctest::Context testContext;   
+    testContext.setOption("no-breaks", true); // don't break in the debugger when assertions fail
+    int res = testContext.run();
+    if (testContext.shouldExit())
+        return res;
+
     auto window = sf::RenderWindow(sf::VideoMode(windowResolution), "Ronin Gear Bravo");
     window.setFramerateLimit(60);
 
