@@ -3,9 +3,8 @@
 
 #include <Game.h>
 
-#ifndef DOCTEST_CONFIG_DISABLE
-#define DOCTEST_CONFIG_DISABLE
-#endif
+#define DOCTEST_CONFIG_IMPLEMENT
+#include <doctest.h>
 
 constexpr sf::Vector2u windowResolution{sf::Vector2u{320u, 240u} * 3u};
 
