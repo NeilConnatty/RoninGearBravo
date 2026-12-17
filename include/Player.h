@@ -11,6 +11,7 @@ public:
     void initialize(const ldtk::EntityRef& playerData, const Tilesets& tilesets);
     void update();
     void draw(sf::RenderTarget& target) const;
+    sf::Vector2f getPosition() const { return m_transform.transformPoint(m_centre); }
 
     void handleKeyPressed(const sf::Event::KeyPressed& keyPressed);
     void handleKeyReleased(const sf::Event::KeyReleased& keyReleased);
@@ -23,6 +24,7 @@ private:
     std::array<bool, 4> m_inputs;
     sf::Texture m_texture;
     sf::FloatRect m_collider{{0.f, 16.f}, {16.f, 16.f}};
+    sf::Vector2f m_centre{8.f, 16.f};
     float m_speed{0.f};
     const Level& m_level;
 

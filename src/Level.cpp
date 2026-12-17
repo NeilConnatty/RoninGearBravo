@@ -73,10 +73,10 @@ void Level::populateStaticColliders(const ldtk::Layer& layer)
     }
 }
 
-void Level::update()
+void Level::update(Player& player)
 {
     for (Enemy& enemy : m_enemies)
-        enemy.update();
+        enemy.update(player);
 }
 
 void Level::drawLayer(sf::RenderTarget& target, Level::Layer layer) const
