@@ -5,6 +5,7 @@
 #include <Player.h>
 #include <Level.h>
 #include <Tilesets.h>
+#include <MathUtils.h>
 
 enum PlayerInput : size_t
 {
@@ -77,7 +78,7 @@ void Player::update()
     if (direction == sf::Vector2f{0.f, 0.f})
         return;
 
-    m_rotation = sf::radians(std::atan2f(direction.y, direction.x)) + sf::degrees(90.f);
+    m_rotation = MathUtils::getAngleOfVector(direction) + sf::degrees(90.f);
 
     direction = direction.normalized();
     sf::Vector2f velocity = direction * m_speed;

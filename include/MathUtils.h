@@ -14,4 +14,7 @@ namespace MathUtils
 // endAngle: end angle of cone, in degrees (counter-clockwise)
 bool isPointInCone(sf::Vector2f point, sf::Vector2f centre, float radius, float startAngle, float endAngle);
 
+// Get angle of vector relative to origin
+sf::Angle getAngleOfVector(sf::Vector2f vec);
+
 }

@@ -15,7 +15,7 @@ bool isPointInCone(sf::Vector2f point, sf::Vector2f centre, float radius, float 
         return false;
 
     // check angle, normalized to [0, 360)
-    sf::Angle angle = sf::radians(std::atan2f(dy, dx));
+    sf::Angle angle = getAngleOfVector({dx, dy});
     sf::Angle start = sf::degrees(startAngle);
     sf::Angle end = sf::degrees(endAngle);
 
@@ -62,6 +62,11 @@ TEST_CASE("Test isPointInCone")
     // "cone" is just a line
     CHECK(isPointInCone({1.f, 0.f}, centre, radius, 0.f, 0.f));
     CHECK_FALSE(isPointInCone({1.f, 0.1f}, centre, radius, 0.f, 0.f));
+}
+
+sf::Angle getAngleOfVector(sf::Vector2f vec)
+{
+    return sf::radians(std::atan2(vec.y, vec.x));
 }
 
 }
