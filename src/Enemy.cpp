@@ -1,5 +1,7 @@
 #include <Enemy.h>
 #include <Tilesets.h>
+#include <Player.h>
+#include <MathUtils.h>
 
 #include <LDtkLoader/Entity.hpp>
 
@@ -34,9 +36,13 @@ void Enemy::initialize(const ldtk::Entity& enemyData, const Tilesets& tilesets)
     };
 }
 
-void Enemy::update()
+void Enemy::update(Player& player)
 {
-
+    auto viewPort = m_viewCone.viewPort[m_facing];
+    if (MathUtils::isPointInCone(player.getPosition(), m_transform.transformPoint(m_viewCone.centre), m_viewCone.viewRadius, viewPort.startAngle, viewPort.endAngle))
+    {
+        std::cout << "Enemy can see player" << std::endl;
+    }
 }
 
 void Enemy::draw(sf::RenderTarget& target) const

@@ -18,7 +18,7 @@ void Game::initialize(const ldtk::Project& project)
 void Game::update()
 {
     player.update();
-    level.update();
+    level.update(player);
 }
 
 void Game::draw(sf::RenderTarget& target)

@@ -8,6 +8,7 @@ class Level;
 class Layer;
 }
 class Tilesets;
+class Player;
 
 class Level
 {
@@ -15,7 +16,7 @@ public:
     Level() = default;
 
     void initialize(const ldtk::Level& level, const Tilesets& tilesets);
-    void update();
+    void update(Player& player);
 
     enum Layer
     {
