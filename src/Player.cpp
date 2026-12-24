@@ -60,26 +60,24 @@ void Player::update()
     if (m_inputs[INPUT_LEFT])
     {
         direction.x -= 1;
-        m_facing = FACING_LEFT;
     }
     if (m_inputs[INPUT_RIGHT])
     {
         direction.x += 1;
-        m_facing = FACING_RIGHT;
     }
     if (m_inputs[INPUT_DOWN])
     {
         direction.y += 1;
-        m_facing = FACING_DOWN;
     }
     if (m_inputs[INPUT_UP])
     {
         direction.y -= 1;
-        m_facing = FACING_UP;
-    }    
+    }
 
     if (direction == sf::Vector2f{0.f, 0.f})
         return;
+
+    m_rotation = sf::radians(std::atan2f(direction.y, direction.x)) + sf::degrees(90.f);
 
     direction = direction.normalized();
     sf::Vector2f velocity = direction * m_speed;
@@ -133,5 +131,7 @@ void Player::update()
 
 void Player::draw(sf::RenderTarget& target) const
 {
-    target.draw(sf::Sprite{m_texture, m_textureRect}, m_transform);
+    sf::Transform tempTransform = m_transform;
+    tempTransform.rotate(m_rotation, m_centre);
+    target.draw(sf::Sprite{m_texture, m_textureRect}, tempTransform);
 }

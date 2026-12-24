@@ -21,19 +21,12 @@ public:
     
 private:
     sf::Transform m_transform;
+    sf::Angle m_rotation;
     std::array<bool, 4> m_inputs;
-    sf::FloatRect m_collider{{0.f, 16.f}, {16.f, 16.f}};
-    sf::Vector2f m_centre{8.f, 16.f};
+    sf::FloatRect m_collider{{8.f, 8.f}, {24.f, 24.f}};
+    sf::Vector2f m_centre{16.f, 16.f};
     float m_speed{0.f};
     const Level& m_level;
-    
-    enum PlayerFacing {
-        FACING_UP = 0,
-        FACING_LEFT,
-        FACING_DOWN,
-        FACING_RIGHT,
-    };
-    PlayerFacing m_facing = FACING_DOWN;
     sf::Texture m_texture;
     sf::IntRect m_textureRect;
 };
