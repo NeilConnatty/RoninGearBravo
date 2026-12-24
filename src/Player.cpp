@@ -25,26 +25,9 @@ void Player::initialize(const ldtk::EntityRef& playerData, const Tilesets& tiles
     m_inputs = {false, false, false, false};
 
     auto tileData = playerData->getField<ldtk::TileRect>("IdleSprite").value();
-    m_texture = tilesets.getTexture(tileData.getTileset().uid);
-
-    // set up idle frame for each direction
     ldtk::IntPoint texSize = playerData->getSize();
-    m_textureRects[FACING_UP] = {
-        {tileData.bounds.x, tileData.bounds.y + (texSize.y * 2)},
-        {texSize.x, texSize.y}
-    };
-    m_textureRects[FACING_LEFT] = {
-        {tileData.bounds.x + texSize.x, tileData.bounds.y + texSize.y},
-        {-texSize.x, texSize.y}
-    };
-    m_textureRects[FACING_DOWN] = {
-        {tileData.bounds.x, tileData.bounds.y},
-        {texSize.x, texSize.y}
-    };
-    m_textureRects[FACING_RIGHT] = {
-        {tileData.bounds.x, tileData.bounds.y + texSize.y},
-        {texSize.x, texSize.y}
-    };
+    m_texture = tilesets.getTexture(tileData.getTileset().uid); 
+    m_textureRect = sf::IntRect{{0, 0}, {texSize.x, texSize.y}};
 }
 
 void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
@@ -150,5 +133,5 @@ void Player::update()
 
 void Player::draw(sf::RenderTarget& target) const
 {
-    target.draw(sf::Sprite{m_texture, m_textureRects[m_facing]}, m_transform);
+    target.draw(sf::Sprite{m_texture, m_textureRect}, m_transform);
 }
