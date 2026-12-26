@@ -135,4 +135,14 @@ void Player::draw(sf::RenderTarget& target) const
     sf::Transform tempTransform = m_transform;
     tempTransform.rotate(m_rotation, m_centre);
     target.draw(sf::Sprite{m_texture, m_textureRect}, tempTransform);
+
+#ifdef RENDER_COLLIDERS
+    sf::RectangleShape rec;
+    rec.setSize(m_collider.size);
+    rec.setPosition(m_collider.position);
+    rec.setFillColor(sf::Color::Transparent);
+    rec.setOutlineThickness(-1.f);
+    rec.setOutlineColor(sf::Color::Yellow);
+    target.draw(rec, tempTransform);
+#endif
 }
