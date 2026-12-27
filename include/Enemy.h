@@ -19,8 +19,11 @@ public:
     
 private:
     sf::Transform m_transform;
+    sf::Angle m_rotation;
     sf::Texture m_texture;
-    sf::FloatRect m_collider{{0.f, 16.f}, {16.f, 16.f}};
+    sf::IntRect m_textureRect;
+    sf::FloatRect m_collider{{8.f, 8.f}, {16.f, 16.f}};
+    sf::Vector2f m_centre{16.f, 16.f};
     float m_speed{0.f};
 
     enum Facing {
@@ -30,7 +33,6 @@ private:
         FACING_RIGHT,
     };
     Facing m_facing = FACING_DOWN;
-    std::array<sf::IntRect, 4> m_textureRects;
 
     // enemy view cones defined as a section of a circle, with centre point, radius, start and end angles
     struct ViewCone
