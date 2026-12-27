@@ -89,6 +89,19 @@ void Level::drawEntities(sf::RenderTarget& target) const
 {
     for (const Enemy& enemy : m_enemies)
         enemy.draw(target);
+
+#ifdef RENDER_COLLIDERS
+    for (const sf::FloatRect& collider : m_staticColliders)
+    {
+        sf::RectangleShape rec;
+        rec.setSize(collider.size);
+        rec.setPosition(collider.position);
+        rec.setFillColor(sf::Color::Transparent);
+        rec.setOutlineThickness(-1.f);
+        rec.setOutlineColor(sf::Color::Yellow);
+        target.draw(rec);
+    }
+#endif
 }
 
 std::optional<sf::FloatRect> Level::checkStaticCollision(sf::FloatRect box) const

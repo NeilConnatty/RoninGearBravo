@@ -1,6 +1,11 @@
-#include "Enemy.h"
 
 #include <SFML/Graphics.hpp>
+
+#include <Enemy.h>
+
+#ifndef RENDER_COLLIDERS
+#define RENDER_COLLIDERS
+#endif
 
 namespace ldtk
 {
