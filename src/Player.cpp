@@ -1,10 +1,7 @@
-#include <LDtkLoader/Entity.hpp>
-
 #include <SFML/Graphics.hpp>
 
 #include <Player.h>
 #include <Level.h>
-#include <Tilesets.h>
 #include <MathUtils.h>
 
 enum PlayerInput : size_t
@@ -15,20 +12,10 @@ enum PlayerInput : size_t
     INPUT_RIGHT,
 };
 
-void Player::initialize(const ldtk::EntityRef& playerData, const Tilesets& tilesets)
+void Player::initialize(const ldtk::Entity& playerData, const Tilesets& tilesets)
 {
-    m_speed = playerData->getField<float>("Speed").value();
-
-    m_transform = sf::Transform::Identity;
-    ldtk::IntPoint worldPos = playerData->getWorldPosition();
-    m_transform.translate({static_cast<float>(worldPos.x), static_cast<float>(worldPos.y)});
-    
+    Entity::initialize(playerData, tilesets);
     m_inputs = {false, false, false, false};
-
-    auto tileData = playerData->getField<ldtk::TileRect>("IdleSprite").value();
-    ldtk::IntPoint texSize = playerData->getSize();
-    m_texture = tilesets.getTexture(tileData.getTileset().uid); 
-    m_textureRect = sf::IntRect{{0, 0}, {texSize.x, texSize.y}};
 }
 
 void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
@@ -130,19 +117,4 @@ void Player::update()
     }
 }
 
-void Player::draw(sf::RenderTarget& target) const
-{
-    sf::Transform tempTransform = m_transform;
-    tempTransform.rotate(m_rotation, m_centre);
-    target.draw(sf::Sprite{m_texture, m_textureRect}, tempTransform);
 
-#ifdef RENDER_COLLIDERS
-    sf::RectangleShape rec;
-    rec.setSize(m_collider.size);
-    rec.setPosition(m_collider.position);
-    rec.setFillColor(sf::Color::Transparent);
-    rec.setOutlineThickness(-1.f);
-    rec.setOutlineColor(sf::Color::Yellow);
-    target.draw(rec, tempTransform);
-#endif
-}
