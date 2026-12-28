@@ -8,7 +8,7 @@ class Player
 public:
     Player(const Level& level) : m_level(level) {}
 
-    void initialize(const ldtk::EntityRef& playerData, const Tilesets& tilesets);
+    void initialize(const ldtk::Entity& playerData, const Tilesets& tilesets);
     void update();
     void draw(sf::RenderTarget& target) const;
     sf::Vector2f getPosition() const { return m_transform.transformPoint(m_centre); }

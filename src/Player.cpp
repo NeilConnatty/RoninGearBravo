@@ -15,18 +15,18 @@ enum PlayerInput : size_t
     INPUT_RIGHT,
 };
 
-void Player::initialize(const ldtk::EntityRef& playerData, const Tilesets& tilesets)
+void Player::initialize(const ldtk::Entity& playerData, const Tilesets& tilesets)
 {
-    m_speed = playerData->getField<float>("Speed").value();
+    m_speed = playerData.getField<float>("Speed").value();
 
     m_transform = sf::Transform::Identity;
-    ldtk::IntPoint worldPos = playerData->getWorldPosition();
+    ldtk::IntPoint worldPos = playerData.getWorldPosition();
     m_transform.translate({static_cast<float>(worldPos.x), static_cast<float>(worldPos.y)});
     
     m_inputs = {false, false, false, false};
 
-    auto tileData = playerData->getField<ldtk::TileRect>("IdleSprite").value();
-    ldtk::IntPoint texSize = playerData->getSize();
+    auto tileData = playerData.getField<ldtk::TileRect>("IdleSprite").value();
+    ldtk::IntPoint texSize = playerData.getSize();
     m_texture = tilesets.getTexture(tileData.getTileset().uid); 
     m_textureRect = sf::IntRect{{0, 0}, {texSize.x, texSize.y}};
 }

@@ -14,8 +14,8 @@ FetchContent_MakeAvailable(SFML)
 
 FetchContent_Declare(
     LDtkLoader
-    GIT_REPOSITORY https://github.com/Madour/LDtkLoader.git
-    GIT_TAG master
+    GIT_REPOSITORY https://github.com/NeilConnatty/LDtkLoader.git
+    GIT_TAG EntityRef-get
 )
 FetchContent_MakeAvailable(LDtkLoader)
 
@@ -37,7 +37,8 @@ include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
 doctest_discover_tests(action-game-tests)
 
 include_directories(include)
-add_executable(action-game src/main.cpp src/Player.cpp src/Level.cpp src/Game.cpp src/Enemy.cpp src/MathUtils.cpp)
+add_executable(action-game src/main.cpp src/Player.cpp src/Level.cpp src/Game.cpp src/Enemy.cpp src/MathUtils.cpp
+    src/Entity.cpp)
 target_compile_features(action-game PRIVATE cxx_std_17)
 set_target_properties(action-game PROPERTIES CXX_EXTENSIONS ON)
 target_link_libraries(action-game PRIVATE LDtkLoader::LDtkLoader SFML::Graphics doctest::doctest)
