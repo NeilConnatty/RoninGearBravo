@@ -30,6 +30,8 @@ void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
         m_inputs[INPUT_RIGHT] = true;
     else if (keyPressed.scancode == sf::Keyboard::Scancode::LShift)
         m_inputs[INPUT_AIM] = true;
+    else if (keyPressed.scancode == sf::Keyboard::Scancode::Space)
+        m_inputs[INPUT_BLINK] = true;
 }
 
 void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
@@ -43,7 +45,9 @@ void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
     else if (keyReleased.scancode == sf::Keyboard::Scancode::D)
         m_inputs[INPUT_RIGHT] = false;
     else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
-        m_inputs[INPUT_AIM] = false;  
+        m_inputs[INPUT_AIM] = false;
+    else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
+        m_inputs[INPUT_BLINK] = false;
 }
 
 void Player::update()
