@@ -11,7 +11,7 @@
 	"iid": "9c904320-fa90-11f0-82d1-81f185796c02",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 21,
+	"nextUid": 23,
 	"identifierStyle": "Capitalize",
 	"toc": [{
 		"identifier": "Player",
@@ -396,7 +396,7 @@
 					"acceptFileTypes": null,
 					"defaultOverride": {
 						"id": "V_String",
-						"params": ["0,0,16,16"]
+						"params": ["0,0,32,32"]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -406,6 +406,46 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": 20
+				},
+				{
+					"identifier": "BlinkArrow",
+					"doc": null,
+					"__type": "Tile",
+					"uid": 21,
+					"type": "F_Tile",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["0,0,32,32"]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": 22
 				}
 			]
 		},
@@ -509,7 +549,7 @@
 					"acceptFileTypes": null,
 					"defaultOverride": {
 						"id": "V_String",
-						"params": ["0,0,16,16"]
+						"params": ["0,0,32,32"]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -568,15 +608,15 @@
 			}
 		},
 		{
-			"__cWid": 24,
-			"__cHei": 2,
+			"__cWid": 12,
+			"__cHei": 1,
 			"identifier": "TopDownSpriteSheet",
 			"uid": 20,
 			"relPath": "../sprites/top-down-character.png",
 			"embedAtlas": null,
 			"pxWid": 384,
 			"pxHei": 32,
-			"tileGridSize": 16,
+			"tileGridSize": 32,
 			"spacing": 0,
 			"padding": 0,
 			"tags": [],
@@ -584,10 +624,26 @@
 			"enumTags": [],
 			"customData": [],
 			"savedSelections": [],
-			"cachedPixelData": {
-				"opaqueTiles": "000000000000000000000000000000000000000000000000",
-				"averageColors": "286a286a286a286a286a386a286a386a297a3869297a3869286a386a386a286a386a286a3869297a3869297a386a286a2a692a692a692a692a692a792a692a7939682a7939682a792a692a792a792a692a792a692a7939682a7939682a792a69"
-			}
+			"cachedPixelData": { "opaqueTiles": "000000000000", "averageColors": "296929692969296929692969296929692969296929692969" }
+		},
+		{
+			"__cWid": 1,
+			"__cHei": 1,
+			"identifier": "BlinkArrow",
+			"uid": 22,
+			"relPath": "../sprites/blink-arrow.png",
+			"embedAtlas": null,
+			"pxWid": 32,
+			"pxHei": 32,
+			"tileGridSize": 32,
+			"spacing": 0,
+			"padding": 0,
+			"tags": [],
+			"tagsSourceEnumUid": null,
+			"enumTags": [],
+			"customData": [],
+			"savedSelections": [],
+			"cachedPixelData": { "opaqueTiles": "0", "averageColors": "1e55" }
 		}
 	], "enums": [], "externalEnums": [], "levelFields": [] },
 	"levels": [
@@ -641,7 +697,7 @@
 							"__grid": [1,3],
 							"__pivot": [0,0],
 							"__tags": [],
-							"__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 },
+							"__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 },
 							"__smartColor": "#D77643",
 							"iid": "d1e98de0-fa90-11f0-a73b-97d23b138801",
 							"width": 32,
@@ -650,7 +706,7 @@
 							"px": [24,56],
 							"fieldInstances": [
 								{ "__identifier": "Speed", "__type": "Float", "__value": 2, "__tile": null, "defUid": 17, "realEditorValues": [] },
-								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 }, "defUid": 18, "realEditorValues": [] }
+								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "defUid": 18, "realEditorValues": [] }
 							],
 							"__worldX": 24,
 							"__worldY": 56
@@ -686,7 +742,7 @@
 							"__grid": [2,12],
 							"__pivot": [0,0],
 							"__tags": [],
-							"__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 },
+							"__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 },
 							"__smartColor": "#124E89",
 							"iid": "53b8a1e0-fa90-11f0-82d1-6192a02cc5ac",
 							"width": 32,
@@ -695,7 +751,8 @@
 							"px": [32,192],
 							"fieldInstances": [
 								{ "__identifier": "Speed", "__type": "Float", "__value": 2, "__tile": null, "defUid": 11, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 16, "h": 16 }, "defUid": 15, "realEditorValues": [null] }
+								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "defUid": 15, "realEditorValues": [null] },
+								{ "__identifier": "BlinkArrow", "__type": "Tile", "__value": { "tilesetUid": 22, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": null, "defUid": 21, "realEditorValues": [] }
 							],
 							"__worldX": 32,
 							"__worldY": 192

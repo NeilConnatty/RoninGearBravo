@@ -1,21 +1,21 @@
 #include <SFML/Graphics.hpp>
+#include <LDtkLoader/Entity.hpp>
 
 #include <Player.h>
 #include <Level.h>
+#include <Tilesets.h>
 #include <MathUtils.h>
 
-enum PlayerInput : size_t
-{
-    INPUT_UP = 0,
-    INPUT_LEFT,
-    INPUT_DOWN,
-    INPUT_RIGHT,
-};
 
 void Player::initialize(const ldtk::Entity& playerData, const Tilesets& tilesets)
 {
     Entity::initialize(playerData, tilesets);
     m_inputs = {false, false, false, false};
+
+    auto tileData = playerData.getField<ldtk::TileRect>("BlinkArrow").value();
+    ldtk::IntPoint texSize = playerData.getSize();
+    m_arrowTexture = tilesets.getTexture(tileData.getTileset().uid); 
+    m_arrowTextureRect = sf::IntRect{{0, 0}, {texSize.x, texSize.y}};
 }
 
 void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
@@ -28,6 +28,8 @@ void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
         m_inputs[INPUT_DOWN] = true;
     else if (keyPressed.scancode == sf::Keyboard::Scancode::D)
         m_inputs[INPUT_RIGHT] = true;
+    else if (keyPressed.scancode == sf::Keyboard::Scancode::LShift)
+        m_inputs[INPUT_BLINK] = true;
 }
 
 void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
@@ -40,6 +42,8 @@ void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
         m_inputs[INPUT_DOWN] = false;
     else if (keyReleased.scancode == sf::Keyboard::Scancode::D)
         m_inputs[INPUT_RIGHT] = false;
+    else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
+        m_inputs[INPUT_BLINK] = false;  
 }
 
 void Player::update()
@@ -66,6 +70,9 @@ void Player::update()
         return;
 
     m_rotation = MathUtils::getAngleOfVector(direction) + sf::degrees(90.f);
+
+    if (m_inputs[INPUT_BLINK])
+        return; // no movement while choosing blink direction
 
     direction = direction.normalized();
     sf::Vector2f velocity = direction * m_speed;
@@ -114,6 +121,18 @@ void Player::update()
             m_transform.translate({-intersect.size.x, 0.f});
         else
             m_transform.translate({intersect.size.x, 0.f});
+    }
+}
+
+void Player::draw(sf::RenderTarget& target) const
+{
+    Entity::draw(target);
+    
+    if (m_inputs[INPUT_BLINK])
+    {
+        sf::Transform tempTransform = m_transform;
+        tempTransform.rotate(m_rotation, m_centre);
+        target.draw(sf::Sprite{m_arrowTexture, m_arrowTextureRect}, tempTransform);
     }
 }
 
