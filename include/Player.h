@@ -25,7 +25,7 @@ private:
         INPUT_LEFT,
         INPUT_DOWN,
         INPUT_RIGHT,
-        INPUT_BLINK,
+        INPUT_AIM,
         INPUT_COUNT
     };
 

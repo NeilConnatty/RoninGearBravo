@@ -29,7 +29,7 @@ void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
     else if (keyPressed.scancode == sf::Keyboard::Scancode::D)
         m_inputs[INPUT_RIGHT] = true;
     else if (keyPressed.scancode == sf::Keyboard::Scancode::LShift)
-        m_inputs[INPUT_BLINK] = true;
+        m_inputs[INPUT_AIM] = true;
 }
 
 void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
@@ -43,7 +43,7 @@ void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
     else if (keyReleased.scancode == sf::Keyboard::Scancode::D)
         m_inputs[INPUT_RIGHT] = false;
     else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
-        m_inputs[INPUT_BLINK] = false;  
+        m_inputs[INPUT_AIM] = false;  
 }
 
 void Player::update()
@@ -71,7 +71,7 @@ void Player::update()
 
     m_rotation = MathUtils::getAngleOfVector(direction) + sf::degrees(90.f);
 
-    if (m_inputs[INPUT_BLINK])
+    if (m_inputs[INPUT_AIM])
         return; // no movement while choosing blink direction
 
     direction = direction.normalized();
@@ -128,7 +128,7 @@ void Player::draw(sf::RenderTarget& target) const
 {
     Entity::draw(target);
     
-    if (m_inputs[INPUT_BLINK])
+    if (m_inputs[INPUT_AIM])
     {
         sf::Transform tempTransform = m_transform;
         tempTransform.rotate(m_rotation, m_centre);
