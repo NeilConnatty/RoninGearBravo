@@ -1,4 +1,3 @@
-
 #include <LDtkLoader/Entity.hpp>
 
 #include <Entity.h>

@@ -1,8 +1,8 @@
 #include <LDtkLoader/Level.hpp>
 
 #include <Level.h>
+#include <Player.h>
 #include <Tilesets.h>
-
 
 void Level::populateTileLayer(Level::TileLayer& tileLayer, const ldtk::Layer& layerDef, const Tilesets& tilesets)
 {
@@ -76,7 +76,11 @@ void Level::populateStaticColliders(const ldtk::Layer& layer)
 void Level::update(Player& player)
 {
     for (Enemy& enemy : m_enemies)
-        enemy.update(player);
+    {
+        enemy.update();
+        if (enemy.checkPointInView(player.getPosition()))
+            std::cout << "Enemy can see player" << std::endl;
+    }
 }
 
 void Level::drawLayer(sf::RenderTarget& target, Level::Layer layer) const

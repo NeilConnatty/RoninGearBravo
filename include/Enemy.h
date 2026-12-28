@@ -1,4 +1,7 @@
-#include <SFML/Graphics.hpp> 
+#pragma once
+
+#include <SFML/Graphics.hpp>
+#include <Entity.h>
 
 class Tilesets;
 namespace ldtk
@@ -7,32 +10,21 @@ class Entity;
 }
 class Player;
 
-class Enemy
+class Enemy : public Entity
 {
 public:
     Enemy() = default;
-
-    void initialize(const ldtk::Entity& enemyData, const Tilesets& tilesets);
-    void update(Player& player);
-    void draw(sf::RenderTarget& target) const;
-    sf::FloatRect getBoundingBox() const;
+    void update() override;
+    bool checkPointInView(sf::Vector2f point);
     
 private:
-    sf::Transform m_transform;
-    sf::Angle m_rotation;
-    sf::Texture m_texture;
-    sf::IntRect m_textureRect;
-    sf::FloatRect m_collider{{8.f, 8.f}, {16.f, 16.f}};
-    sf::Vector2f m_centre{16.f, 16.f};
-    float m_speed{0.f};
-
     enum Facing {
         FACING_UP = 0,
         FACING_LEFT,
         FACING_DOWN,
         FACING_RIGHT,
     };
-    Facing m_facing = FACING_DOWN;
+    Facing m_facing = FACING_RIGHT;
 
     // enemy view cones defined as a section of a circle, with centre point, radius, start and end angles
     struct ViewCone

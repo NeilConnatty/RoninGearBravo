@@ -1,10 +1,7 @@
-#include <LDtkLoader/Entity.hpp>
-
 #include <SFML/Graphics.hpp>
 
 #include <Player.h>
 #include <Level.h>
-#include <Tilesets.h>
 #include <MathUtils.h>
 
 enum PlayerInput : size_t

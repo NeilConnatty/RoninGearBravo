@@ -20,6 +20,7 @@ public:
     virtual void draw(sf::RenderTarget& target) const;
 
     inline sf::Vector2f getPosition() const { return m_transform.transformPoint(m_centre); }
+    inline sf::FloatRect getBoundingBox() const { return m_transform.transformRect(m_collider); }
 
 protected:
     sf::Transform m_transform;
