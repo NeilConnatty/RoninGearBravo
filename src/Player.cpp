@@ -157,7 +157,7 @@ void Player::draw(sf::RenderTarget& target) const
 {
     Entity::draw(target);
     
-    if (m_inputs[INPUT_AIM])
+    if (m_drawArrow)
     {
         sf::Transform tempTransform = m_transform;
         tempTransform.rotate(m_rotation, m_centre);
