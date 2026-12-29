@@ -14,7 +14,7 @@ class Enemy : public Entity
 {
 public:
     Enemy() = default;
-    void update() override;
+    void update(sf::Time dt) override;
     bool checkPointInView(sf::Vector2f point);
     
 private:

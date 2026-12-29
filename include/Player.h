@@ -12,12 +12,32 @@ public:
     Player(const Level& level) : m_level(level) {}
 
     void initialize(const ldtk::Entity& playerData, const Tilesets& tilesets) override;
-    void update() override;
+    void update(sf::Time dt) override;
+    void draw(sf::RenderTarget& target) const override;
 
     void handleKeyPressed(const sf::Event::KeyPressed& keyPressed);
     void handleKeyReleased(const sf::Event::KeyReleased& keyReleased);
     
 private:
-    std::array<bool, 4> m_inputs;
+    enum PlayerInput : size_t
+    {
+        INPUT_UP = 0,
+        INPUT_LEFT,
+        INPUT_DOWN,
+        INPUT_RIGHT,
+        INPUT_AIM,
+        INPUT_BLINK,
+        INPUT_COUNT
+    };
+
+    std::array<bool, INPUT_COUNT> m_inputs;
     const Level& m_level;
+
+    bool m_drawArrow{false};
+    sf::Texture m_arrowTexture;
+    sf::IntRect m_arrowTextureRect;
+
+    float m_blinkSpeed{0.f}; // in pixels per second
+    sf::Time m_blinkDuration;
+    sf::Time m_currBlink;
 };

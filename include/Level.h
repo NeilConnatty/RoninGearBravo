@@ -21,7 +21,7 @@ public:
     Level() = default;
 
     void initialize(const ldtk::Level& level, const Tilesets& tilesets);
-    void update(Player& player);
+    void update(sf::Time dt, Player& player);
 
     enum Layer
     {

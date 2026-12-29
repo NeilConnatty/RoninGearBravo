@@ -13,7 +13,7 @@ public:
     Game() = default;
 
     void initialize(const ldtk::Project& project);
-    void update();
+    void update(sf::Time dt);
     void draw(sf::RenderTarget& target);
 
     void handleKeyPressed(const sf::Event::KeyPressed& keyPressed);

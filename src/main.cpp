@@ -17,7 +17,8 @@ int main()
         return res;
 
     auto window = sf::RenderWindow(sf::VideoMode(windowResolution), "Ronin Gear Bravo");
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(120);
+    window.setKeyRepeatEnabled(false);
 
     ldtk::Project project;
     try
@@ -53,11 +54,12 @@ int main()
         game.handleKeyReleased(keyReleased);
     };
 
+    sf::Clock clock;
     while (window.isOpen())
     {
         window.handleEvents(onWindowClose, onKeyPressed, onKeyReleased);
 
-        game.update();
+        game.update(clock.restart());
 
         window.clear(sf::Color::Black);
         game.draw(window);
