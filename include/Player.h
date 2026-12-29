@@ -12,7 +12,7 @@ public:
     Player(const Level& level) : m_level(level) {}
 
     void initialize(const ldtk::Entity& playerData, const Tilesets& tilesets) override;
-    void update() override;
+    void update(sf::Time dt) override;
     void draw(sf::RenderTarget& target) const override;
 
     void handleKeyPressed(const sf::Event::KeyPressed& keyPressed);

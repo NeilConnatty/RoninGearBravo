@@ -50,7 +50,7 @@ void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
         m_inputs[INPUT_BLINK] = false;
 }
 
-void Player::update()
+void Player::update(sf::Time dt)
 {
     sf::Vector2f direction{0.f, 0.f};
     if (m_inputs[INPUT_LEFT])
@@ -79,7 +79,8 @@ void Player::update()
         return; // no movement while choosing blink direction
 
     direction = direction.normalized();
-    sf::Vector2f velocity = direction * m_speed;
+    float speed = m_speed * dt.asSeconds();
+    sf::Vector2f velocity = direction * speed;
    
     //-----------------------------------------------------
     // resolve collisions in y axis

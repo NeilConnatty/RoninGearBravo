@@ -1,7 +1,7 @@
 #include <Enemy.h>
 #include <MathUtils.h>
 
-void Enemy::update()
+void Enemy::update(sf::Time dt)
 {
     switch (m_facing)
     {

@@ -53,11 +53,12 @@ int main()
         game.handleKeyReleased(keyReleased);
     };
 
+    sf::Clock clock;
     while (window.isOpen())
     {
         window.handleEvents(onWindowClose, onKeyPressed, onKeyReleased);
 
-        game.update();
+        game.update(clock.restart());
 
         window.clear(sf::Color::Black);
         game.draw(window);

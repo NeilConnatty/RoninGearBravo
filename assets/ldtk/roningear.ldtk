@@ -332,7 +332,7 @@
 			"fieldDefs": [
 				{
 					"identifier": "Speed",
-					"doc": "movement speed in pixels per frame (60fps)",
+					"doc": "movement speed in pixels per second",
 					"__type": "Float",
 					"uid": 11,
 					"type": "F_Float",
@@ -357,7 +357,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [2] },
+					"defaultOverride": { "id": "V_Float", "params": [120] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -510,7 +510,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [2] },
+					"defaultOverride": { "id": "V_Float", "params": [120] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -705,7 +705,7 @@
 							"defUid": 16,
 							"px": [24,56],
 							"fieldInstances": [
-								{ "__identifier": "Speed", "__type": "Float", "__value": 2, "__tile": null, "defUid": 17, "realEditorValues": [] },
+								{ "__identifier": "Speed", "__type": "Float", "__value": 120, "__tile": null, "defUid": 17, "realEditorValues": [] },
 								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "defUid": 18, "realEditorValues": [] }
 							],
 							"__worldX": 24,
@@ -750,7 +750,7 @@
 							"defUid": 8,
 							"px": [32,192],
 							"fieldInstances": [
-								{ "__identifier": "Speed", "__type": "Float", "__value": 2, "__tile": null, "defUid": 11, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
+								{ "__identifier": "Speed", "__type": "Float", "__value": 120, "__tile": null, "defUid": 11, "realEditorValues": [null] },
 								{ "__identifier": "IdleSprite", "__type": "Tile", "__value": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": { "tilesetUid": 20, "x": 0, "y": 0, "w": 32, "h": 32 }, "defUid": 15, "realEditorValues": [null] },
 								{ "__identifier": "BlinkArrow", "__type": "Tile", "__value": { "tilesetUid": 22, "x": 0, "y": 0, "w": 32, "h": 32 }, "__tile": null, "defUid": 21, "realEditorValues": [] }
 							],

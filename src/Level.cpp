@@ -73,11 +73,11 @@ void Level::populateStaticColliders(const ldtk::Layer& layer)
     }
 }
 
-void Level::update(Player& player)
+void Level::update(sf::Time dt, Player& player)
 {
     for (Enemy& enemy : m_enemies)
     {
-        enemy.update();
+        enemy.update(dt);
         if (enemy.checkPointInView(player.getPosition()))
             std::cout << "Enemy can see player" << std::endl;
     }

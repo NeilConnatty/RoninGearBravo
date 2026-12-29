@@ -15,10 +15,10 @@ void Game::initialize(const ldtk::Project& project)
     player.initialize(*playerData.get(), tilesets);
 }
 
-void Game::update()
+void Game::update(sf::Time dt)
 {
-    player.update();
-    level.update(player);
+    player.update(dt);
+    level.update(dt, player);
 }
 
 void Game::draw(sf::RenderTarget& target)

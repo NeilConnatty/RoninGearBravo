@@ -16,7 +16,7 @@ public:
     virtual ~Entity() = default;
 
     virtual void initialize(const ldtk::Entity& entityData, const Tilesets& tilesets);
-    virtual void update() {}
+    virtual void update(sf::Time dt) = 0;
     virtual void draw(sf::RenderTarget& target) const;
 
     inline sf::Vector2f getPosition() const { return m_transform.transformPoint(m_centre); }
