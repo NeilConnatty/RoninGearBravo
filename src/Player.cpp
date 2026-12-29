@@ -16,6 +16,9 @@ void Player::initialize(const ldtk::Entity& playerData, const Tilesets& tilesets
     ldtk::IntPoint texSize = playerData.getSize();
     m_arrowTexture = tilesets.getTexture(tileData.getTileset().uid); 
     m_arrowTextureRect = sf::IntRect{{0, 0}, {texSize.x, texSize.y}};
+
+    m_blinkSpeed = playerData.getField<float>("BlinkSpeed").value();
+    m_blinkDuration = sf::milliseconds(playerData.getField<int>("BlinkDuration").value());
 }
 
 void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
@@ -46,7 +49,7 @@ void Player::handleKeyReleased(const sf::Event::KeyReleased& keyReleased)
         m_inputs[INPUT_RIGHT] = false;
     else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
         m_inputs[INPUT_AIM] = false;
-    else if (keyReleased.scancode == sf::Keyboard::Scancode::LShift)
+    else if (keyReleased.scancode == sf::Keyboard::Scancode::Space)
         m_inputs[INPUT_BLINK] = false;
 }
 
@@ -70,16 +73,37 @@ void Player::update(sf::Time dt)
         direction.y -= 1;
     }
 
-    if (direction == sf::Vector2f{0.f, 0.f})
-        return;
+    float speed = 0.f;
+    m_drawArrow = false;
+    
+    if (m_currBlink > sf::Time::Zero)
+    {
+        m_currBlink -= dt;
+        speed = m_blinkSpeed * dt.asSeconds();
+    }
+    else if (m_inputs[INPUT_AIM])
+    {
+        if (m_inputs[INPUT_BLINK] && m_currBlink <= sf::Time::Zero)
+        {
+            m_currBlink = m_blinkDuration;
+            speed = m_blinkSpeed * dt.asSeconds();
+            m_inputs[INPUT_BLINK] = false;
+        }
+        else if (direction != sf::Vector2f{0.f, 0.f})
+        {
+            m_drawArrow = true;
+        }
+    }
+    else
+    {
+        speed = m_speed * dt.asSeconds();
+    }
 
-    m_rotation = MathUtils::getAngleOfVector(direction) + sf::degrees(90.f);
-
-    if (m_inputs[INPUT_AIM])
-        return; // no movement while choosing blink direction
-
-    direction = direction.normalized();
-    float speed = m_speed * dt.asSeconds();
+    if (direction != sf::Vector2f{0.f, 0.f})
+    {
+        m_rotation = MathUtils::getAngleOfVector(direction) + sf::degrees(90.f);
+        direction = direction.normalized();
+    }
     sf::Vector2f velocity = direction * speed;
    
     //-----------------------------------------------------

@@ -17,7 +17,8 @@ int main()
         return res;
 
     auto window = sf::RenderWindow(sf::VideoMode(windowResolution), "Ronin Gear Bravo");
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(120);
+    window.setKeyRepeatEnabled(false);
 
     ldtk::Project project;
     try

@@ -32,6 +32,12 @@ private:
 
     std::array<bool, INPUT_COUNT> m_inputs;
     const Level& m_level;
+
+    bool m_drawArrow{false};
     sf::Texture m_arrowTexture;
     sf::IntRect m_arrowTextureRect;
+
+    float m_blinkSpeed{0.f}; // in pixels per second
+    sf::Time m_blinkDuration;
+    sf::Time m_currBlink;
 };
