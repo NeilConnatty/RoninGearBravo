@@ -40,4 +40,8 @@ private:
     float m_blinkSpeed{0.f}; // in pixels per second
     sf::Time m_blinkDuration;
     sf::Time m_currBlink;
+
+    sf::RectangleShape m_weapon{{16.f, 2.f}};
+    sf::Time m_attackDuration{sf::milliseconds(66)};
+    sf::Time m_currAttack;
 };

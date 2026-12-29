@@ -19,6 +19,9 @@ void Player::initialize(const ldtk::Entity& playerData, const Tilesets& tilesets
 
     m_blinkSpeed = playerData.getField<float>("BlinkSpeed").value();
     m_blinkDuration = sf::milliseconds(playerData.getField<int>("BlinkDuration").value());
+
+    m_weapon.setPosition(m_centre);
+    m_weapon.setRotation(sf::degrees(-45.f));
 }
 
 void Player::handleKeyPressed(const sf::Event::KeyPressed& keyPressed)
@@ -81,6 +84,19 @@ void Player::update(sf::Time dt)
         m_currBlink -= dt;
         speed = m_blinkSpeed * dt.asSeconds();
     }
+    else if (m_currAttack > sf::Time::Zero)
+    {
+        // weapon animation needs to travel 90 degrees in m_attackDuration seconds
+        float degreesPerSecond = 90.f / m_attackDuration.asSeconds();
+        sf::Angle rotationChange = sf::degrees(degreesPerSecond * dt.asSeconds());
+        sf::Angle currRotation = m_weapon.getRotation();
+        if (currRotation > sf::Angle::Zero)
+        m_weapon.setRotation(currRotation - rotationChange);
+        else
+        m_weapon.setRotation(currRotation + rotationChange);
+        
+        m_currAttack -= dt;
+    }
     else if (m_inputs[INPUT_AIM])
     {
         if (m_inputs[INPUT_BLINK] && m_currBlink <= sf::Time::Zero)
@@ -93,6 +109,11 @@ void Player::update(sf::Time dt)
         {
             m_drawArrow = true;
         }
+    }
+    else if (m_inputs[INPUT_BLINK] && m_currAttack <= sf::Time::Zero)
+    {
+        m_currAttack = m_attackDuration;
+        m_inputs[INPUT_BLINK] = false;
     }
     else
     {
@@ -155,14 +176,14 @@ void Player::update(sf::Time dt)
 
 void Player::draw(sf::RenderTarget& target) const
 {
+    sf::Transform tempTransform = m_transform;
+    tempTransform.rotate(m_rotation, m_centre);
+    target.draw(m_weapon, tempTransform);
+
     Entity::draw(target);
     
     if (m_drawArrow)
-    {
-        sf::Transform tempTransform = m_transform;
-        tempTransform.rotate(m_rotation, m_centre);
         target.draw(sf::Sprite{m_arrowTexture, m_arrowTextureRect}, tempTransform);
-    }
 }
 
 
